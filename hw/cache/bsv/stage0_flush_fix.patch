@@ -1,0 +1,13 @@
+--- a/bsv/core/stage0.bsv	2026-10-10 09:06:18.000000000 +0000
++++ b/bsv/core/stage0.bsv	2026-11-16 07:09:11.315828475 +0000
+@@ -155,6 +155,10 @@
+     method Action ma_flush(Bit#(`vaddr) newpc);
+       rg_pc <= newpc;
+       rg_fabric_request[1] <= {truncateLSB(newpc), 2'b0};
++      // ALPANA L1: with a 1-cycle I-cache there may be no wrong-path response
++      // left to flush the fetch state, so a flush must clear it explicitly:
++      rg_action <= None;              // drop a pending CheckPrev half-word
++      ff_memory_response.clear();     // buffered responses are all stale
+     `ifdef compressed
+       rg_discard_lower <= (newpc[1 : 0] != 0);
+     `endif
