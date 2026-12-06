@@ -150,7 +150,9 @@ module mkriscv_e32(resetpc,
 	       RDY_mv_curr_priv,
 
 	       mv_trap,
-	       RDY_mv_trap);
+	       RDY_mv_trap,
+	       mv_redir_valid,
+	       mv_redir_pc);
   input  [31 : 0] resetpc;
   input  CLK;
   input  RST_N;
@@ -237,6 +239,10 @@ module mkriscv_e32(resetpc,
   // value method mv_trap
   output mv_trap;
   output RDY_mv_trap;
+
+  // [ALPANA L1] registered stage-2 redirect, used as an I-cache read hint
+  output mv_redir_valid;
+  output [31 : 0] mv_redir_pc;
 
   // signals for module outputs
   wire [74 : 0] memory_request_get;
@@ -1299,5 +1305,8 @@ module mkriscv_e32(resetpc,
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on
+  // [ALPANA L1]
+  assign mv_redir_valid = rg_redir_valid ;
+  assign mv_redir_pc = rg_redir_pc ;
 endmodule  // mkriscv_e32
 

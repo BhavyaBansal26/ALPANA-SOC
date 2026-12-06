@@ -39,7 +39,7 @@ int putchar(int ch);
 #define SPI_BR        7                 /* SCLK = 80 MHz / (2*(BR+1)) = 5 MHz */
 #endif
 #ifndef SERVO_INVERT
-#define SERVO_INVERT  0
+#define SERVO_INVERT  1                /* 1 = servo mounted reversed: swap left/right steering */
 #endif
 #ifndef THUMB_EVERY
 #define THUMB_EVERY   10                /* send the 80x60 lane image every Nth frame (0 = never) */

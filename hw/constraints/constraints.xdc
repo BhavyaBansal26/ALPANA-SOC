@@ -94,7 +94,7 @@ set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 4 [current_design]
 set_property BITSTREAM.CONFIG.CONFIGRATE 33 [current_design]
 set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 ## PWM synchronisers into the LUT-divided PWM clocks (Bluespec SyncBit/SyncPulse) - CDC by design
-set_false_path -to [get_pins -hier -filter {NAME =~ *pwm_cluster/*sync*/dSyncReg1_reg/D}]
+set_false_path -to [get_cells -hier -filter {NAME =~ *pwm_cluster/*sync*/dSyncReg1_reg}]
 
 # ---- DDR2 integration timing fixes ----------------------------------------
 # init_calib_complete (MIG ui_clk) -> rst_sync[0] (core_clk) is a CDC into a

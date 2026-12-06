@@ -1,0 +1,30 @@
+
+3. Printing statistics.
+
+=== alpana_l1 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5117 wires
+    17497 wire bits
+      127 public wires
+     1909 public wire bits
+       54 ports
+      482 port bits
+     6938 cells
+        1   BUFG
+       55   CARRY4
+     1246   FDRE
+      229   IBUF
+       27   INV
+     1171   LUT2
+      272   LUT3
+      398   LUT4
+     1733   LUT5
+     1296   LUT6
+        1   MUXF7
+      253   OBUF
+       98   RAM32M
+      152   RAM64M
+        6   RAMB36E1
+

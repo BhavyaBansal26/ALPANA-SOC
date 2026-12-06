@@ -1,0 +1,3 @@
+include Makefile
+$(OUT)/l1test.elf: l1test.c $(COMMON) lib.h
+	@mkdir -p $(OUT); $(CC) $(CFLAGS) $(LDFLAGS) $(COMMON) l1test.c -lgcc -o $@

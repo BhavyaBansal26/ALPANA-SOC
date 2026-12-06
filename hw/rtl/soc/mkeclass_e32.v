@@ -115,6 +115,7 @@
   `define BSV_RESET_EDGE negedge
 `endif
 
+// Patched by patch_eclass.py: fetch/memory transactors replaced by alpana_l1
 module mkeclass_e32(CLK,
 		RST_N,
 
@@ -820,44 +821,44 @@ module mkeclass_e32(CLK,
        x_port1__read__h2461;
 
   // value method master_d_m_awvalid
-  assign master_d_AWVALID = memory_xactor_f_wr_addr_EMPTY_N ;
+  // [ALPANA L1] assign master_d_AWVALID = memory_xactor_f_wr_addr_EMPTY_N ;
 
   // value method master_d_m_awaddr
-  assign master_d_AWADDR = memory_xactor_f_wr_addr_D_OUT[51:20] ;
+  // [ALPANA L1] assign master_d_AWADDR = memory_xactor_f_wr_addr_D_OUT[51:20] ;
 
   // value method master_d_m_awprot
-  assign master_d_AWPROT = memory_xactor_f_wr_addr_D_OUT[19:17] ;
+  // [ALPANA L1] assign master_d_AWPROT = memory_xactor_f_wr_addr_D_OUT[19:17] ;
 
   // value method master_d_m_awlen
-  assign master_d_AWLEN = memory_xactor_f_wr_addr_D_OUT[16:9] ;
+  // [ALPANA L1] assign master_d_AWLEN = memory_xactor_f_wr_addr_D_OUT[16:9] ;
 
   // value method master_d_m_awsize
-  assign master_d_AWSIZE = memory_xactor_f_wr_addr_D_OUT[8:6] ;
+  // [ALPANA L1] assign master_d_AWSIZE = memory_xactor_f_wr_addr_D_OUT[8:6] ;
 
   // value method master_d_m_awburst
-  assign master_d_AWBURST = memory_xactor_f_wr_addr_D_OUT[5:4] ;
+  // [ALPANA L1] assign master_d_AWBURST = memory_xactor_f_wr_addr_D_OUT[5:4] ;
 
   // value method master_d_m_awid
-  assign master_d_AWID = memory_xactor_f_wr_addr_D_OUT[3:0] ;
+  // [ALPANA L1] assign master_d_AWID = memory_xactor_f_wr_addr_D_OUT[3:0] ;
 
   // action method master_d_m_awready
   assign CAN_FIRE_master_d_m_awready = 1'd1 ;
   assign WILL_FIRE_master_d_m_awready = 1'd1 ;
 
   // value method master_d_m_wvalid
-  assign master_d_WVALID = memory_xactor_f_wr_data_EMPTY_N ;
+  // [ALPANA L1] assign master_d_WVALID = memory_xactor_f_wr_data_EMPTY_N ;
 
   // value method master_d_m_wdata
-  assign master_d_WDATA = memory_xactor_f_wr_data_D_OUT[40:9] ;
+  // [ALPANA L1] assign master_d_WDATA = memory_xactor_f_wr_data_D_OUT[40:9] ;
 
   // value method master_d_m_wstrb
-  assign master_d_WSTRB = memory_xactor_f_wr_data_D_OUT[8:5] ;
+  // [ALPANA L1] assign master_d_WSTRB = memory_xactor_f_wr_data_D_OUT[8:5] ;
 
   // value method master_d_m_wlast
-  assign master_d_WLAST = memory_xactor_f_wr_data_D_OUT[0] ;
+  // [ALPANA L1] assign master_d_WLAST = memory_xactor_f_wr_data_D_OUT[0] ;
 
   // value method master_d_m_wid
-  assign master_d_WID = memory_xactor_f_wr_data_D_OUT[4:1] ;
+  // [ALPANA L1] assign master_d_WID = memory_xactor_f_wr_data_D_OUT[4:1] ;
 
   // action method master_d_m_wready
   assign CAN_FIRE_master_d_m_wready = 1'd1 ;
@@ -868,28 +869,28 @@ module mkeclass_e32(CLK,
   assign WILL_FIRE_master_d_m_bvalid = 1'd1 ;
 
   // value method master_d_m_bready
-  assign master_d_BREADY = memory_xactor_f_wr_resp_FULL_N ;
+  // [ALPANA L1] assign master_d_BREADY = memory_xactor_f_wr_resp_FULL_N ;
 
   // value method master_d_m_arvalid
-  assign master_d_ARVALID = memory_xactor_f_rd_addr_EMPTY_N ;
+  // [ALPANA L1] assign master_d_ARVALID = memory_xactor_f_rd_addr_EMPTY_N ;
 
   // value method master_d_m_araddr
-  assign master_d_ARADDR = memory_xactor_f_rd_addr_D_OUT[51:20] ;
+  // [ALPANA L1] assign master_d_ARADDR = memory_xactor_f_rd_addr_D_OUT[51:20] ;
 
   // value method master_d_m_arprot
-  assign master_d_ARPROT = memory_xactor_f_rd_addr_D_OUT[19:17] ;
+  // [ALPANA L1] assign master_d_ARPROT = memory_xactor_f_rd_addr_D_OUT[19:17] ;
 
   // value method master_d_m_arlen
-  assign master_d_ARLEN = memory_xactor_f_rd_addr_D_OUT[13:6] ;
+  // [ALPANA L1] assign master_d_ARLEN = memory_xactor_f_rd_addr_D_OUT[13:6] ;
 
   // value method master_d_m_arsize
-  assign master_d_ARSIZE = memory_xactor_f_rd_addr_D_OUT[16:14] ;
+  // [ALPANA L1] assign master_d_ARSIZE = memory_xactor_f_rd_addr_D_OUT[16:14] ;
 
   // value method master_d_m_arburst
-  assign master_d_ARBURST = memory_xactor_f_rd_addr_D_OUT[5:4] ;
+  // [ALPANA L1] assign master_d_ARBURST = memory_xactor_f_rd_addr_D_OUT[5:4] ;
 
   // value method master_d_m_arid
-  assign master_d_ARID = memory_xactor_f_rd_addr_D_OUT[3:0] ;
+  // [ALPANA L1] assign master_d_ARID = memory_xactor_f_rd_addr_D_OUT[3:0] ;
 
   // action method master_d_m_arready
   assign CAN_FIRE_master_d_m_arready = 1'd1 ;
@@ -900,47 +901,47 @@ module mkeclass_e32(CLK,
   assign WILL_FIRE_master_d_m_rvalid = 1'd1 ;
 
   // value method master_d_m_rready
-  assign master_d_RREADY = memory_xactor_f_rd_data_FULL_N ;
+  // [ALPANA L1] assign master_d_RREADY = memory_xactor_f_rd_data_FULL_N ;
 
   // value method master_i_m_awvalid
-  assign master_i_AWVALID = fetch_xactor_f_wr_addr_EMPTY_N ;
+  // [ALPANA L1] assign master_i_AWVALID = fetch_xactor_f_wr_addr_EMPTY_N ;
 
   // value method master_i_m_awaddr
-  assign master_i_AWADDR = fetch_xactor_f_wr_addr_D_OUT[51:20] ;
+  // [ALPANA L1] assign master_i_AWADDR = fetch_xactor_f_wr_addr_D_OUT[51:20] ;
 
   // value method master_i_m_awprot
-  assign master_i_AWPROT = fetch_xactor_f_wr_addr_D_OUT[19:17] ;
+  // [ALPANA L1] assign master_i_AWPROT = fetch_xactor_f_wr_addr_D_OUT[19:17] ;
 
   // value method master_i_m_awlen
-  assign master_i_AWLEN = fetch_xactor_f_wr_addr_D_OUT[16:9] ;
+  // [ALPANA L1] assign master_i_AWLEN = fetch_xactor_f_wr_addr_D_OUT[16:9] ;
 
   // value method master_i_m_awsize
-  assign master_i_AWSIZE = fetch_xactor_f_wr_addr_D_OUT[8:6] ;
+  // [ALPANA L1] assign master_i_AWSIZE = fetch_xactor_f_wr_addr_D_OUT[8:6] ;
 
   // value method master_i_m_awburst
-  assign master_i_AWBURST = fetch_xactor_f_wr_addr_D_OUT[5:4] ;
+  // [ALPANA L1] assign master_i_AWBURST = fetch_xactor_f_wr_addr_D_OUT[5:4] ;
 
   // value method master_i_m_awid
-  assign master_i_AWID = fetch_xactor_f_wr_addr_D_OUT[3:0] ;
+  // [ALPANA L1] assign master_i_AWID = fetch_xactor_f_wr_addr_D_OUT[3:0] ;
 
   // action method master_i_m_awready
   assign CAN_FIRE_master_i_m_awready = 1'd1 ;
   assign WILL_FIRE_master_i_m_awready = 1'd1 ;
 
   // value method master_i_m_wvalid
-  assign master_i_WVALID = fetch_xactor_f_wr_data_EMPTY_N ;
+  // [ALPANA L1] assign master_i_WVALID = fetch_xactor_f_wr_data_EMPTY_N ;
 
   // value method master_i_m_wdata
-  assign master_i_WDATA = fetch_xactor_f_wr_data_D_OUT[40:9] ;
+  // [ALPANA L1] assign master_i_WDATA = fetch_xactor_f_wr_data_D_OUT[40:9] ;
 
   // value method master_i_m_wstrb
-  assign master_i_WSTRB = fetch_xactor_f_wr_data_D_OUT[8:5] ;
+  // [ALPANA L1] assign master_i_WSTRB = fetch_xactor_f_wr_data_D_OUT[8:5] ;
 
   // value method master_i_m_wlast
-  assign master_i_WLAST = fetch_xactor_f_wr_data_D_OUT[0] ;
+  // [ALPANA L1] assign master_i_WLAST = fetch_xactor_f_wr_data_D_OUT[0] ;
 
   // value method master_i_m_wid
-  assign master_i_WID = fetch_xactor_f_wr_data_D_OUT[4:1] ;
+  // [ALPANA L1] assign master_i_WID = fetch_xactor_f_wr_data_D_OUT[4:1] ;
 
   // action method master_i_m_wready
   assign CAN_FIRE_master_i_m_wready = 1'd1 ;
@@ -951,28 +952,28 @@ module mkeclass_e32(CLK,
   assign WILL_FIRE_master_i_m_bvalid = 1'd1 ;
 
   // value method master_i_m_bready
-  assign master_i_BREADY = fetch_xactor_f_wr_resp_FULL_N ;
+  // [ALPANA L1] assign master_i_BREADY = fetch_xactor_f_wr_resp_FULL_N ;
 
   // value method master_i_m_arvalid
-  assign master_i_ARVALID = fetch_xactor_f_rd_addr_EMPTY_N ;
+  // [ALPANA L1] assign master_i_ARVALID = fetch_xactor_f_rd_addr_EMPTY_N ;
 
   // value method master_i_m_araddr
-  assign master_i_ARADDR = fetch_xactor_f_rd_addr_D_OUT[51:20] ;
+  // [ALPANA L1] assign master_i_ARADDR = fetch_xactor_f_rd_addr_D_OUT[51:20] ;
 
   // value method master_i_m_arprot
-  assign master_i_ARPROT = fetch_xactor_f_rd_addr_D_OUT[19:17] ;
+  // [ALPANA L1] assign master_i_ARPROT = fetch_xactor_f_rd_addr_D_OUT[19:17] ;
 
   // value method master_i_m_arlen
-  assign master_i_ARLEN = fetch_xactor_f_rd_addr_D_OUT[13:6] ;
+  // [ALPANA L1] assign master_i_ARLEN = fetch_xactor_f_rd_addr_D_OUT[13:6] ;
 
   // value method master_i_m_arsize
-  assign master_i_ARSIZE = fetch_xactor_f_rd_addr_D_OUT[16:14] ;
+  // [ALPANA L1] assign master_i_ARSIZE = fetch_xactor_f_rd_addr_D_OUT[16:14] ;
 
   // value method master_i_m_arburst
-  assign master_i_ARBURST = fetch_xactor_f_rd_addr_D_OUT[5:4] ;
+  // [ALPANA L1] assign master_i_ARBURST = fetch_xactor_f_rd_addr_D_OUT[5:4] ;
 
   // value method master_i_m_arid
-  assign master_i_ARID = fetch_xactor_f_rd_addr_D_OUT[3:0] ;
+  // [ALPANA L1] assign master_i_ARID = fetch_xactor_f_rd_addr_D_OUT[3:0] ;
 
   // action method master_i_m_arready
   assign CAN_FIRE_master_i_m_arready = 1'd1 ;
@@ -983,7 +984,7 @@ module mkeclass_e32(CLK,
   assign WILL_FIRE_master_i_m_rvalid = 1'd1 ;
 
   // value method master_i_m_rready
-  assign master_i_RREADY = fetch_xactor_f_rd_data_FULL_N ;
+  // [ALPANA L1] assign master_i_RREADY = fetch_xactor_f_rd_data_FULL_N ;
 
   // action method sb_clint_msip_put
   assign RDY_sb_clint_msip_put = 1'd1 ;
@@ -1211,6 +1212,9 @@ module mkeclass_e32(CLK,
 								 .EMPTY_N(memory_xactor_f_wr_resp_EMPTY_N));
 
   // submodule riscv
+  // [ALPANA L1] redirect hint from the core
+  wire riscv_mv_redir_valid;
+  wire [31:0] riscv_mv_redir_pc;
   mkriscv_e32 riscv(.resetpc(32'd4096),
 		.CLK(CLK),
 		.RST_N(RST_N),
@@ -1218,17 +1222,17 @@ module mkeclass_e32(CLK,
 		.clint_mtime_c_mtime(riscv_clint_mtime_c_mtime),
 		.clint_mtip_intrpt(riscv_clint_mtip_intrpt),
 		.ext_interrupt_intrpt(riscv_ext_interrupt_intrpt),
-		.inst_response_put(riscv_inst_response_put),
+		.inst_response_put(l1_inst_resp),
 		.ma_debug_halt_request_ip(riscv_ma_debug_halt_request_ip),
 		.ma_debug_resume_request_ip(riscv_ma_debug_resume_request_ip),
 		.ma_debugger_available_avail(riscv_ma_debugger_available_avail),
 		.mav_debug_access_csrs_cmd(riscv_mav_debug_access_csrs_cmd),
 		.mav_debug_access_gprs_cmd(riscv_mav_debug_access_gprs_cmd),
-		.memory_response_put(riscv_memory_response_put),
-		.EN_inst_request_get(riscv_EN_inst_request_get),
-		.EN_inst_response_put(riscv_EN_inst_response_put),
-		.EN_memory_request_get(riscv_EN_memory_request_get),
-		.EN_memory_response_put(riscv_EN_memory_response_put),
+		.memory_response_put(l1_mem_resp),
+		.EN_inst_request_get(l1_inst_req_en),
+		.EN_inst_response_put(l1_inst_resp_en),
+		.EN_memory_request_get(l1_mem_req_en),
+		.EN_memory_response_put(l1_mem_resp_en),
 		.EN_clint_msip(riscv_EN_clint_msip),
 		.EN_clint_mtip(riscv_EN_clint_mtip),
 		.EN_clint_mtime(riscv_EN_clint_mtime),
@@ -1261,6 +1265,8 @@ module mkeclass_e32(CLK,
 		.mv_curr_priv(riscv_mv_curr_priv),
 		.RDY_mv_curr_priv(),
 		.mv_trap(riscv_mv_trap),
+		.mv_redir_valid(riscv_mv_redir_valid),
+		.mv_redir_pc(riscv_mv_redir_pc),
 		.RDY_mv_trap());
 
   // rule RL_update_epochs
@@ -1792,5 +1798,58 @@ module mkeclass_e32(CLK,
   end
   `endif // BSV_NO_INITIAL_BLOCKS
   // synopsys translate_on
+
+  // ===========================================================================
+  // [ALPANA L1] 16 KB I-cache + 8 KB D-cache (alpana_l1.v)
+  // ===========================================================================
+  wire [34:0] l1_inst_resp;
+  wire [33:0] l1_mem_resp;
+  wire l1_inst_req_en, l1_inst_resp_en, l1_mem_req_en, l1_mem_resp_en;
+
+  alpana_l1 #(.WRAP(1)) l1 (
+    .CLK(CLK), .RST_N(RST_N),
+    .inst_req(riscv_inst_request_get), .inst_req_rdy(riscv_RDY_inst_request_get),
+    .inst_req_en(l1_inst_req_en),
+    .inst_resp(l1_inst_resp), .inst_resp_rdy(riscv_RDY_inst_response_put),
+    .inst_resp_en(l1_inst_resp_en),
+    .mem_req(riscv_memory_request_get), .mem_req_rdy(riscv_RDY_memory_request_get),
+    .mem_req_en(l1_mem_req_en),
+    .mem_resp(l1_mem_resp), .mem_resp_en(l1_mem_resp_en),
+    .wepoch(rg_wEpoch_port1__read), .priv1(riscv_mv_curr_priv[1]),
+    .inv_all_in(riscv_mv_core_is_halted),
+    .redir_v(riscv_mv_redir_valid), .redir_pc(riscv_mv_redir_pc),
+    .i_arvalid(master_i_ARVALID), .i_arready(master_i_ARREADY), .i_araddr(master_i_ARADDR),
+    .i_arlen(master_i_ARLEN), .i_arsize(master_i_ARSIZE), .i_arburst(master_i_ARBURST),
+    .i_arprot(master_i_ARPROT), .i_rvalid(master_i_RVALID), .i_rready(master_i_RREADY),
+    .i_rdata(master_i_RDATA), .i_rresp(master_i_RRESP), .i_rlast(master_i_RLAST),
+    .d_arvalid(master_d_ARVALID), .d_arready(master_d_ARREADY), .d_araddr(master_d_ARADDR),
+    .d_arlen(master_d_ARLEN), .d_arsize(master_d_ARSIZE), .d_arburst(master_d_ARBURST),
+    .d_rvalid(master_d_RVALID), .d_rready(master_d_RREADY), .d_rdata(master_d_RDATA),
+    .d_rresp(master_d_RRESP), .d_rlast(master_d_RLAST),
+    .d_awvalid(master_d_AWVALID), .d_awready(master_d_AWREADY), .d_awaddr(master_d_AWADDR),
+    .d_awlen(master_d_AWLEN), .d_awsize(master_d_AWSIZE), .d_wvalid(master_d_WVALID), .d_wready(master_d_WREADY),
+    .d_wdata(master_d_WDATA), .d_wstrb(master_d_WSTRB), .d_wlast(master_d_WLAST), .d_bvalid(master_d_BVALID),
+    .d_bready(master_d_BREADY), .d_bresp(master_d_BRESP));
+
+  assign master_d_ARPROT  = 3'b001;
+  assign master_d_ARID    = 4'd0;
+  assign master_d_AWPROT  = 3'b001;
+  assign master_d_AWBURST = 2'b01;
+  assign master_d_AWID    = 4'd0;
+  assign master_d_WID     = 4'd0;
+  assign master_i_ARID    = 4'd0;
+  assign master_i_AWVALID = 1'b0;
+  assign master_i_AWADDR  = 32'd0;
+  assign master_i_AWPROT  = 3'd0;
+  assign master_i_AWLEN   = 8'd0;
+  assign master_i_AWSIZE  = 3'd2;
+  assign master_i_AWBURST = 2'b01;
+  assign master_i_AWID    = 4'd0;
+  assign master_i_WVALID  = 1'b0;
+  assign master_i_WDATA   = 32'd0;
+  assign master_i_WSTRB   = 4'd0;
+  assign master_i_WLAST   = 1'b1;
+  assign master_i_WID     = 4'd0;
+  assign master_i_BREADY  = 1'b1;
 endmodule  // mkeclass_e32
 

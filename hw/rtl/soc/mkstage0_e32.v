@@ -354,11 +354,14 @@ module mkstage0_e32(resetpc,
 	       rg_fabric_request_port1__read ;
 
   // register rg_action
-  assign rg_action_D_IN =
+  // [ALPANA L1 fix] a flush clears a pending CheckPrev (rg_action <= None),
+  // otherwise a stale upper half-word can be glued to the first word of the
+  // new path when no wrong-path response arrives after the flush.
+  assign rg_action_D_IN = EN_ma_flush ||
 	     !rg_eEpoch_4_CONCAT_rg_wEpoch_5_6_EQ_ff_memory__ETC___d23 ||
 	     !rg_action &&
 	     rg_prev_BITS_1_TO_0_3_EQ_rg_eEpoch_4_CONCAT_rg_ETC___d17 ;
-  assign rg_action_EN =
+  assign rg_action_EN = EN_ma_flush ||
 	     WILL_FIRE_RL_process_fetch &&
 	     (NOT_rg_action_2_6_AND_rg_prev_BITS_1_TO_0_3_EQ_ETC___d44 ||
 	      !rg_eEpoch_4_CONCAT_rg_wEpoch_5_6_EQ_ff_memory__ETC___d23) ;
@@ -420,7 +423,8 @@ module mkstage0_e32(resetpc,
 	     (rg_prev[3:2] == 2'b11 || rg_action ||
 	      !rg_prev_BITS_1_TO_0_3_EQ_rg_eEpoch_4_CONCAT_rg_ETC___d17 ||
 	      !rg_eEpoch_4_CONCAT_rg_wEpoch_5_6_EQ_ff_memory__ETC___d23) ;
-  assign ff_memory_response_CLR = 1'b0 ;
+  // [ALPANA L1] a flush discards the (all stale) buffered fetch responses
+  assign ff_memory_response_CLR = EN_ma_flush ;
 
   // remaining internal signals
   assign IF_NOT_rg_action_2_6_AND_rg_prev_BITS_1_TO_0_3_ETC___d80 =

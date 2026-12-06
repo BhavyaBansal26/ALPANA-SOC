@@ -14,6 +14,7 @@ lane-feature copy of each frame.
   lines starting with '#' are ALPANA status text
 
 usage:  python3 viewer.py [/dev/ttyUSB1] [--baud 2500000] [--save DIR] [--scale 2] [--gray]
+                         [--title T] [--subtitle S] [--info I] [--no-banner]
   keys:  q / Esc quit,  t toggle the 80x60 inset,  g toggle gray video
   needs: pip install pyserial opencv-python numpy
 """
@@ -95,6 +96,38 @@ def draw_thumb(img, th, L):
         cv2.rectangle(img, (w - 3 - LW * 2, 1), (w - 2, 2 + LH * 2), (0, 255, 0), 1)
 
 
+BANNER_TITLE = "Demo of ALPANA SoC"
+BANNER_SUB   = "Application: Lane detection on SoC - without co-processor and AI library"
+BANNER_INFO  = "ALPANA32 RV32IMAFC + FPU | 16 KB I$ + 8 KB D$ | 80 MHz | Nexys 4 DDR (Artix-7)"
+
+
+def _fit(text, width, scale, thick):
+    """largest font scale <= scale for which text fits in width"""
+    while scale > 0.3:
+        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, thick)
+        if tw <= width:
+            break
+        scale -= 0.05
+    return scale
+
+
+def add_banner(img, title, sub, info):
+    """dark caption strip under the video (does not cover the picture)"""
+    h, w = img.shape[:2]
+    lines = [(title, 0.95, 2, (0, 200, 255)), (sub, 0.62, 1, (255, 255, 255)), (info, 0.45, 1, (170, 170, 170))]
+    lines = [(t, _fit(t, w - 20, sc, th), th, c) for t, sc, th, c in lines if t]
+    heights = [cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, sc, th)[0][1] for t, sc, th, c in lines]
+    bh = sum(heights) + 14 * (len(lines) + 1)
+    strip = np.full((bh, w, 3), (40, 30, 20), np.uint8)
+    cv2.line(strip, (0, 0), (w, 0), (0, 200, 255), 2)
+    y = 0
+    for (t, sc, th, c), hh in zip(lines, heights):
+        y += 14 + hh
+        tw = cv2.getTextSize(t, cv2.FONT_HERSHEY_SIMPLEX, sc, th)[0][0]
+        cv2.putText(strip, t, ((w - tw) // 2, y), cv2.FONT_HERSHEY_SIMPLEX, sc, c, th, cv2.LINE_AA)
+    return np.vstack([img, strip])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("port", nargs="?", default="/dev/ttyUSB1")
@@ -102,6 +135,10 @@ def main():
     ap.add_argument("--save", default=None)
     ap.add_argument("--scale", type=float, default=2.0)
     ap.add_argument("--gray", action="store_true", help="show the video in black & white")
+    ap.add_argument("--title", default=BANNER_TITLE, help="demo caption, line 1")
+    ap.add_argument("--subtitle", default=BANNER_SUB, help="demo caption, line 2")
+    ap.add_argument("--info", default=BANNER_INFO, help="demo caption, line 3 (small)")
+    ap.add_argument("--no-banner", action="store_true", help="hide the demo caption strip")
     a = ap.parse_args()
     opt = dict(gray=a.gray, thumb=True)
 
@@ -145,10 +182,12 @@ def main():
             draw_lane(img, lane, fps)
         if opt["thumb"] and last_thumb is not None:
             draw_thumb(img, last_thumb, lane or last_lane)
+        if not a.no_banner:
+            img = add_banner(img, a.title, a.subtitle, a.info)
         if a.save:
             cv2.imwrite(os.path.join(a.save, "latest.jpg"), img)
         if gui:
-            cv2.imshow("ALPANA_SOC lane detection (ESP32-CAM -> SPI -> ALPANA -> UART)", img)
+            cv2.imshow("Demo of ALPANA SoC - Lane detection (ESP32-CAM -> SPI -> ALPANA -> UART)", img)
             k = cv2.waitKey(1) & 0xFF
             if k == ord("t"): opt["thumb"] = not opt["thumb"]
             if k == ord("g"): opt["gray"] = not opt["gray"]

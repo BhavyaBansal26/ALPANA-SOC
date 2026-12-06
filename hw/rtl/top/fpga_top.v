@@ -209,6 +209,7 @@ module fpga_top
      if (!locked) rst_sync <= 4'b0;
      else         rst_sync <= {rst_sync[2:0], init_calib_complete};
    assign soc_reset = rst_sync[3];          // active-low RST_N to the SoC
+   (* ASYNC_REG = "TRUE" *)               // mmcm_locked / ui_clk_sync_rst are async to ui_clk
    reg [3:0] ui_rst_n = 4'b0;               // aresetn for the ui_clk side
    always @(posedge ui_clk) ui_rst_n <= {ui_rst_n[2:0], ~ui_clk_sync_rst & mmcm_locked};
 
@@ -638,6 +639,10 @@ module fpga_top
 
    // ---- DDR2 controller (MIG 7-series, AXI4 slave, 128 MB) --------------------//
    // SoC address 0x8000_0000..0x87FF_FFFF -> DDR2 byte address [26:0]
+   // ---- die temperature for the MIG temperature monitor (MIG XADC = Disabled) --//
+   wire [11:0] mig_device_temp;
+   alpana_xadc_temp u_xadc_temp (.clk(core_clk), .rst(~locked), .device_temp(mig_device_temp));
+
    mig_7series_0 ddr2_ctrl (
         .ddr2_dq(ddr2_dq), .ddr2_dqs_n(ddr2_dqs_n), .ddr2_dqs_p(ddr2_dqs_p),
         .ddr2_addr(ddr2_addr), .ddr2_ba(ddr2_ba), .ddr2_ras_n(ddr2_ras_n), .ddr2_cas_n(ddr2_cas_n),
@@ -649,6 +654,7 @@ module fpga_top
         .ui_clk(ui_clk), .ui_clk_sync_rst(ui_clk_sync_rst), .mmcm_locked(mmcm_locked),
         .aresetn(ui_rst_n[3]),
         .app_sr_req(1'b0), .app_ref_req(1'b0),
+        .device_temp_i(mig_device_temp),
         .app_sr_active(), .app_ref_ack(),
         .init_calib_complete(init_calib_complete),
 
